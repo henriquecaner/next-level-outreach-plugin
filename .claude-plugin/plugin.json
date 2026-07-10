@@ -1,0 +1,23 @@
+{
+  "name": "nl-outreach",
+  "description": "Next Level B2B Outreach — 40 skills de outbound, onboarding orquestrado, agent strategist e hook SessionStart que carrega briefing da empresa automaticamente.",
+  "version": "1.1.1",
+  "author": {
+    "name": "Henrique Caner",
+    "email": "henriquecaner@gmail.com"
+  },
+  "homepage": "https://github.com/henriquecaner/next-level-outreach-plugin",
+  "repository": "https://github.com/henriquecaner/next-level-outreach-plugin",
+  "license": "UNLICENSED",
+  "keywords": [
+    "outbound",
+    "sales",
+    "copywriting",
+    "icp",
+    "tam-sam-som",
+    "gtm",
+    "b2b",
+    "growth",
+    "onboarding"
+  ]
+}

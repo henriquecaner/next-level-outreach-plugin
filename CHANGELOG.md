@@ -4,6 +4,34 @@ Todas as mudanças relevantes ficam aqui. Formato baseado em [Keep a Changelog](
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-07-10
+
+First release from the standalone public repository. Versions 1.0.0–1.1.1 were
+released in the original monorepo (`next-level-outreach`).
+
+### Changed
+- The plugin now lives in its own public repository, `next-level-outreach-plugin`,
+  split out from the internal product monorepo.
+- README rewritten in English, with two clearly separated install paths — Claude
+  Code (terminal CLI) and Claude Cowork (desktop app) — each with a step-by-step
+  setup and initialization guide.
+- Install adapted for a standalone layout: the plugin now lives at the repo root,
+  so the Claude Code path is `--plugin-dir .` (was `--plugin-dir plugin` in the
+  monorepo).
+- Hero banner is now served as a vector SVG (was a rasterized PNG) so the title
+  and taglines stay sharp at any width. Hero text translated to English.
+
+### Added
+- `.github/assets/` bundled directly in the repo (hero SVG/PNG, animated onboarding
+  demo SVG, social preview) so the README renders standalone.
+- v2.0.0 release ships both ZIPs: the full plugin and the 40-skill individual bundle
+  for Claude Cowork.
+
+### Note
+- No functional change to the 40 skills, the `outreach-strategist` agent, the
+  `/nl-outreach:onboard` command, or the `SessionStart` hook since 1.1.1. This is a
+  distribution and documentation release.
+
 ## [1.1.1] — 2026-05-08
 
 ### Security
@@ -81,7 +109,8 @@ Todas as mudanças relevantes ficam aqui. Formato baseado em [Keep a Changelog](
 - Manifest do plugin e marketplace local em `.claude-plugin/`.
 - Empacotamento como `outreach.zip` para upload no Claude Cowork.
 
-[Unreleased]: https://github.com/henriquecaner/next-level-outreach/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/henriquecaner/next-level-outreach-plugin/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/henriquecaner/next-level-outreach-plugin/releases/tag/v2.0.0
 [1.1.1]: https://github.com/henriquecaner/next-level-outreach/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/henriquecaner/next-level-outreach/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/henriquecaner/next-level-outreach/releases/tag/v1.0.0

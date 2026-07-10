@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://github.com/henriquecaner/next-level-outreach-plugin">
-  <img src=".github/assets/hero.png" alt="Next Level B2B Outreach — 40 Claude Code skills · canonical briefing · agent strategist" width="100%"/>
+  <img src=".github/assets/hero.svg" alt="Next Level B2B Outreach — 40 Claude Code skills · canonical briefing · agent strategist" width="100%"/>
 </a>
 
 # Next Level B2B Outreach
@@ -126,16 +126,17 @@ To test a specific skill:
 
 ## Download
 
-The primary path is the CLI clone above, which works right away. Packaged ZIPs (for Claude Cowork) are published under [GitHub Releases](https://github.com/henriquecaner/next-level-outreach-plugin/releases/latest).
+Two ways to run the plugin — pick the one that matches your setup:
 
-Each release ships two assets:
+- **Claude Code (terminal CLI)** — clone the repo, no download needed. See [Path A](#path-a--claude-code-terminal-cli).
+- **Claude Cowork (desktop app)** — download a ZIP below and upload it in the app. See [Path B](#path-b--claude-cowork-desktop-app).
+
+Current release — **v2.0.0** ([all releases](https://github.com/henriquecaner/next-level-outreach-plugin/releases)):
 
 | Asset | Size | What it's for |
 |---|---|---|
-| `nl-outreach-<version>.zip` | ~180 KB | Full plugin. Upload as an organizational plugin in Claude Cowork |
-| `nl-outreach-<version>-skills-individual.zip` | ~169 KB | Bundle of 40 separate ZIPs. Upload skill by skill under **Customize → Skills** |
-
-See [Packaging](#packaging) for how releases are cut.
+| [`nl-outreach-2.0.0.zip`](https://github.com/henriquecaner/next-level-outreach-plugin/releases/download/v2.0.0/nl-outreach-2.0.0.zip) | ~180 KB | Full plugin. Upload once as an organizational plugin in Claude Cowork |
+| [`nl-outreach-2.0.0-skills-individual.zip`](https://github.com/henriquecaner/next-level-outreach-plugin/releases/download/v2.0.0/nl-outreach-2.0.0-skills-individual.zip) | ~170 KB | Bundle of 40 separate ZIPs. Upload skill by skill under **Customize → Skills** |
 
 ---
 
@@ -320,51 +321,79 @@ A short alias for the `outreach-onboarding` skill. Equivalent to calling the ski
 
 ## Installation
 
-### 1. Claude Code CLI — `--plugin-dir` (primary)
+Two ways to run the plugin. Pick the one that matches your setup — you don't need both.
 
-Point Claude Code at the cloned repo (the plugin lives at the repo root):
+- **[Path A — Claude Code (terminal CLI)](#path-a--claude-code-terminal-cli)** — clone the repo and point Claude Code at it. Best for developers; the `SessionStart` hook auto-loads your brief.
+- **[Path B — Claude Cowork (desktop app)](#path-b--claude-cowork-desktop-app)** — upload a ZIP in the desktop app. No terminal needed.
 
-```bash
-claude --plugin-dir /path/to/next-level-outreach-plugin
-```
+---
 
-Reload after editing a skill, without restarting the session:
+### Path A — Claude Code (terminal CLI)
 
-```
-/reload-plugins
-```
+**Prerequisites:** [Claude Code](https://docs.claude.com/en/docs/claude-code) installed (the `claude` command), `git`, and Python 3 (used by the `SessionStart` hook).
 
-### 2. Claude Code CLI — direct clone
+**Install**
 
-```bash
-git clone https://github.com/henriquecaner/next-level-outreach-plugin.git
-cd next-level-outreach-plugin
-claude --plugin-dir .
-```
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/henriquecaner/next-level-outreach-plugin.git
+   cd next-level-outreach-plugin
+   ```
+2. Launch Claude Code with the plugin loaded (it lives at the repo root, so the path is `.`):
+   ```bash
+   claude --plugin-dir .
+   ```
+   From another directory, pass the full path instead: `claude --plugin-dir /path/to/next-level-outreach-plugin`.
+3. Confirm it loaded — type `/` and you should see the `nl-outreach:*` commands.
 
-### 3. Claude Cowork — admin (full plugin via private marketplace)
+**Initialize (first run)**
 
-1. Download `nl-outreach-<version>.zip` from [Releases](https://github.com/henriquecaner/next-level-outreach-plugin/releases/latest) (~180 KB, within Cowork's 50 MB limit)
-2. Open Claude Desktop → **Organization settings → Plugins**
-3. Click **Add plugins → Upload a file**
-4. The first time, leave **Upload to a new marketplace** checked and give it a name (e.g. `nl-outreach`)
-5. Drag in the ZIP and click **Upload**
-6. To release it to the org, go to **Plugins → nl-outreach → Enable**
+4. Inside the session, run onboarding:
+   ```
+   /nl-outreach:onboard
+   ```
+   It asks where to save the brief, collects your company context (bulk or guided), runs 8 skills in sequence, and writes `outreach-brief.md`.
+5. Check the result: you now have an `outreach-brief.md` in the folder. That's your single source of truth.
 
-After that, any org member sees the plugin under **Customize → Plugins** and enables it with one click. All 40 skills show up in the `nl-outreach` namespace automatically.
+**Everyday use**
 
-### 4. Claude Cowork — individual user (standalone skills via Customize)
+- From the next session on, start `claude` in the same folder and the `SessionStart` hook loads the brief automatically. (Working elsewhere? Point `./.outreach-brief-path` at the brief's location.)
+- Invoke any skill directly: `/nl-outreach:icp-definer`, `/nl-outreach:copywriting-first-touch`, `/nl-outreach:cold-call-script Head of Sales at a Series A SaaS`.
+- Edited a skill? Reload without restarting: `/reload-plugins`.
 
-Useful when you're not an admin or only want 2-3 specific skills:
+---
 
-1. Download `nl-outreach-<version>-skills-individual.zip` from [Releases](https://github.com/henriquecaner/next-level-outreach-plugin/releases/latest)
-2. Extract the bundle — you'll get 40 separate ZIPs (`outreach-onboarding.zip`, `icp-definer.zip`, etc.)
-3. In Claude Desktop, settings icon → **Customize → Skills**
-4. Click **+ Create skill → Upload**
-5. Select the ZIP for the skill you want
-6. Repeat for each skill you want
+### Path B — Claude Cowork (desktop app)
 
-Skills uploaded individually stay private to your account (on Team/Enterprise plans you can share them with the org).
+Two options, depending on whether you're an org admin or a single user. **B1 is recommended** — it installs all 40 skills at once.
+
+#### B1. Full plugin — org admin (recommended)
+
+1. Download [`nl-outreach-2.0.0.zip`](https://github.com/henriquecaner/next-level-outreach-plugin/releases/download/v2.0.0/nl-outreach-2.0.0.zip) (~180 KB, within Cowork's 50 MB limit).
+2. Open **Claude Desktop → Organization settings → Plugins**.
+3. Click **Add plugins → Upload a file**.
+4. The first time, leave **Upload to a new marketplace** checked and give it a name (e.g. `nl-outreach`).
+5. Drag in the ZIP and click **Upload**.
+6. Enable it for the org: **Plugins → nl-outreach → Enable**.
+7. Any org member now sees it under **Customize → Plugins** and turns it on with one click. All 40 skills show up in the `nl-outreach` namespace.
+
+**Initialize:** open a chat and run `/nl-outreach:onboard` (or ask "run the outreach onboarding"). Save the resulting `outreach-brief.md` somewhere you can re-load it — then read the hook note below.
+
+#### B2. Individual skills — single user
+
+Use this when you're not an admin, or you only want a few skills.
+
+1. Download [`nl-outreach-2.0.0-skills-individual.zip`](https://github.com/henriquecaner/next-level-outreach-plugin/releases/download/v2.0.0/nl-outreach-2.0.0-skills-individual.zip).
+2. Extract it — you'll get 40 separate ZIPs (`outreach-onboarding.zip`, `icp-definer.zip`, and so on).
+3. In Claude Desktop: settings icon → **Customize → Skills**.
+4. Click **+ Create skill → Upload** and pick a skill's ZIP.
+5. Repeat for each skill you want. Start with `outreach-onboarding` so you can build the brief.
+
+Skills uploaded this way stay private to your account (on Team/Enterprise plans you can share them with the org).
+
+**Initialize:** run `outreach-onboarding` first to produce `outreach-brief.md`, then use the rest.
+
+> **Cowork note — the auto-load hook may not fire.** The `SessionStart` hook that injects the brief has a known Cowork limitation (see [Compatibility](#compatibility)). If the brief isn't picked up automatically, just tell Claude: "load `outreach-brief.md` as company context." Everything else works the same.
 
 ---
 
@@ -483,12 +512,13 @@ claude --plugin-dir .
 
 ## Versioning
 
-Current version: `1.1.1` (the `version` field in `.claude-plugin/plugin.json`).
+Current version: `2.0.0` (the `version` field in `.claude-plugin/plugin.json`).
 
 Bump that field on each release. Without it, every Git commit counts as a new version by SHA.
 
 ### History
 
+- `2.0.0` — first release from this standalone public repo (split out of the internal monorepo). README rewritten in English with two step-by-step install paths (Claude Code CLI + Claude Cowork), vector SVG hero, assets bundled in-repo. No functional change to the skills since 1.1.1
 - `1.1.1` — security: hardened the `SessionStart` hook against path traversal via `.outreach-brief-path`. Polish: 40/40 frontmatters in EN, CI workflows, animated demo SVG. No functional change for the end user
 - `1.1.0` — adds `outreach-onboarding`, `tam-sam-som-sizer`, the `outreach-strategist` agent, the `/nl-outreach:onboard` command, and the `SessionStart` hook. Plugin renamed to **Next Level B2B Outreach** (slug `nl-outreach`)
 - `1.0.0` — initial release with 38 skills (published as `outreach`)

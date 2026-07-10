@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-label="Next Level B2B Outreach — 40 Claude Code skills, briefing canônico, agent strategist">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0c"/>
+      <stop offset="50%" stop-color="#15110e"/>
+      <stop offset="100%" stop-color="#1f1814"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97757"/>
+      <stop offset="100%" stop-color="#F4A580"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D97757" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D97757" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F4A580" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F4A580" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="dotGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="360" fill="url(#bg)"/>
+  <circle cx="120" cy="80" r="280" fill="url(#glow1)"/>
+  <circle cx="1180" cy="320" r="320" fill="url(#glow2)"/>
+
+  <!-- Subtle grid lines -->
+  <g stroke="#2a221c" stroke-width="0.5" opacity="0.5">
+    <line x1="0" y1="60" x2="1280" y2="60"/>
+    <line x1="0" y1="300" x2="1280" y2="300"/>
+  </g>
+
+  <!-- Top pill -->
+  <g transform="translate(80, 60)">
+    <rect x="0" y="0" width="190" height="28" rx="14" fill="none" stroke="#D97757" stroke-width="1" opacity="0.7"/>
+    <circle cx="14" cy="14" r="3" fill="#D97757"/>
+    <text x="26" y="19" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#D97757" letter-spacing="1.5">CLAUDE CODE PLUGIN</text>
+  </g>
+
+  <!-- Title -->
+  <text x="80" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="60" font-weight="800" fill="#f5f0eb" letter-spacing="-1.5">Next Level B2B Outreach</text>
+
+  <!-- Accent bar -->
+  <rect x="80" y="170" width="120" height="3" fill="url(#accent)"/>
+
+  <!-- Tagline -->
+  <text x="80" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif" font-size="22" font-weight="500" fill="#c9bfb5">
+    <tspan fill="#f5f0eb" font-weight="700">40 skills</tspan>
+    <tspan>  ·  briefing canônico que persiste entre sessões  ·  agent strategist</tspan>
+  </text>
+
+  <!-- Sub tagline -->
+  <text x="80" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif" font-size="15" fill="#7a716a">
+    Tunado para lemlist  ·  agnóstico de plataforma (Outreach, Apollo, HeyReach, Smartlead, Salesloft…)
+  </text>
+
+  <!-- Bottom tags -->
+  <g transform="translate(80, 286)" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="0.8">
+    <g>
+      <rect x="0" y="0" width="86" height="24" rx="4" fill="#1a1410" stroke="#3a2e25"/>
+      <text x="43" y="16" fill="#D97757" text-anchor="middle">/ONBOARD</text>
+    </g>
+    <g transform="translate(96, 0)">
+      <rect x="0" y="0" width="100" height="24" rx="4" fill="#1a1410" stroke="#3a2e25"/>
+      <text x="50" y="16" fill="#c9bfb5" text-anchor="middle">SessionStart</text>
+    </g>
+    <g transform="translate(206, 0)">
+      <rect x="0" y="0" width="120" height="24" rx="4" fill="#1a1410" stroke="#3a2e25"/>
+      <text x="60" y="16" fill="#c9bfb5" text-anchor="middle">@strategist</text>
+    </g>
+    <g transform="translate(336, 0)">
+      <rect x="0" y="0" width="120" height="24" rx="4" fill="#1a1410" stroke="#3a2e25"/>
+      <text x="60" y="16" fill="#c9bfb5" text-anchor="middle">Cowork-ready</text>
+    </g>
+  </g>
+
+  <!-- Right side: 40-dot skill grid (8 cols x 5 rows) -->
+  <g transform="translate(820, 110)">
+    <text x="0" y="-14" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="10" font-weight="600" fill="#7a716a" letter-spacing="2">40 SKILLS</text>
+    <g fill="#D97757">
+      <!-- Row 1 -->
+      <circle cx="0" cy="0" r="6" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="44" cy="0" r="6" opacity="0.85"/>
+      <circle cx="88" cy="0" r="6" opacity="0.95"/>
+      <circle cx="132" cy="0" r="6" opacity="0.7"/>
+      <circle cx="176" cy="0" r="6" opacity="0.9"/>
+      <circle cx="220" cy="0" r="6" opacity="0.6"/>
+      <circle cx="264" cy="0" r="6" opacity="0.8"/>
+      <circle cx="308" cy="0" r="6" opacity="0.95"/>
+      <!-- Row 2 -->
+      <circle cx="0" cy="40" r="6" opacity="0.6"/>
+      <circle cx="44" cy="40" r="6" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="88" cy="40" r="6" opacity="0.7"/>
+      <circle cx="132" cy="40" r="6" opacity="0.95"/>
+      <circle cx="176" cy="40" r="6" opacity="0.8"/>
+      <circle cx="220" cy="40" r="6" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="264" cy="40" r="6" opacity="0.7"/>
+      <circle cx="308" cy="40" r="6" opacity="0.85"/>
+      <!-- Row 3 -->
+      <circle cx="0" cy="80" r="6" opacity="0.85"/>
+      <circle cx="44" cy="80" r="6" opacity="0.7"/>
+      <circle cx="88" cy="80" r="6" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="132" cy="80" r="6" opacity="0.6"/>
+      <circle cx="176" cy="80" r="6" opacity="0.95"/>
+      <circle cx="220" cy="80" r="6" opacity="0.8"/>
+      <circle cx="264" cy="80" r="6" opacity="0.95"/>
+      <circle cx="308" cy="80" r="6" opacity="0.7"/>
+      <!-- Row 4 -->
+      <circle cx="0" cy="120" r="6" opacity="0.7"/>
+      <circle cx="44" cy="120" r="6" opacity="0.95"/>
+      <circle cx="88" cy="120" r="6" opacity="0.85"/>
+      <circle cx="132" cy="120" r="6" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="176" cy="120" r="6" opacity="0.6"/>
+      <circle cx="220" cy="120" r="6" opacity="0.85"/>
+      <circle cx="264" cy="120" r="6" opacity="0.95"/>
+      <circle cx="308" cy="120" r="6" opacity="0.8"/>
+      <!-- Row 5 -->
+      <circle cx="0" cy="160" r="6" opacity="0.95"/>
+      <circle cx="44" cy="160" r="6" opacity="0.7"/>
+      <circle cx="88" cy="160" r="6" opacity="0.85"/>
+      <circle cx="132" cy="160" r="6" opacity="0.6"/>
+      <circle cx="176" cy="160" r="6" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="220" cy="160" r="6" opacity="0.7"/>
+      <circle cx="264" cy="160" r="6" opacity="0.85"/>
+      <circle cx="308" cy="160" r="6" opacity="0.95"/>
+    </g>
+  </g>
+</svg>

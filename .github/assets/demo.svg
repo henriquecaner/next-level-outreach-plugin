@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-label="Demo do /nl-outreach:onboard executando 8 skills em sequência">
+  <defs>
+    <style>
+      .term-bg     { fill: #16100d; }
+      .term-head   { fill: #0e0a08; }
+      .traffic-r   { fill: #ff5f56; }
+      .traffic-y   { fill: #ffbd2e; }
+      .traffic-g   { fill: #27c93f; }
+      text         { font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace; }
+      .header      { font-size: 12px; fill: #7a716a; }
+      .line        { font-size: 14px; fill: #e6dccd; }
+      .meta        { font-size: 13px; fill: #7a716a; }
+      .prompt      { fill: #D97757; font-weight: 700; }
+      .check       { fill: #6abe6e; font-weight: 700; }
+      .accent      { fill: #D97757; font-weight: 700; }
+      .skill       { fill: #f0e8db; }
+      .label       { fill: #948a80; }
+      .stage       { fill: #c9bfb5; }
+    </style>
+    <clipPath id="reveal">
+      <rect x="0" y="48" width="1000" height="0">
+        <animate
+          attributeName="height"
+          values="0;28;58;108;152;202;236;266;294;322;350;378;406;434;510;510"
+          keyTimes="0;0.02;0.06;0.12;0.18;0.24;0.30;0.36;0.42;0.48;0.54;0.60;0.66;0.72;0.78;1"
+          dur="16s"
+          calcMode="discrete"
+          repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <!-- Terminal frame (always visible) -->
+  <rect width="1000" height="540" rx="14" class="term-bg"/>
+  <rect width="1000" height="44" rx="14" class="term-head"/>
+  <rect y="30" width="1000" height="14" class="term-head"/>
+  <circle cx="22" cy="22" r="6" class="traffic-r"/>
+  <circle cx="44" cy="22" r="6" class="traffic-y"/>
+  <circle cx="66" cy="22" r="6" class="traffic-g"/>
+  <text x="500" y="27" class="header" text-anchor="middle">claude code · plugin: nl-outreach@1.1.0</text>
+
+  <!-- Animated content (clipped reveal) -->
+  <g clip-path="url(#reveal)">
+    <text x="28" y="78" class="line"><tspan class="prompt">$</tspan> claude</text>
+    <text x="28" y="104" class="meta">Welcome to Claude Code · plugin nl-outreach loaded · 40 skills available</text>
+
+    <text x="28" y="148" class="line"><tspan class="prompt">›</tspan> /nl-outreach:onboard</text>
+
+    <text x="28" y="190" class="meta">Onde salvar o brief? <tspan class="stage">[./outreach-brief.md]</tspan></text>
+
+    <text x="28" y="232" class="line"><tspan class="accent">▸</tspan> <tspan class="stage">Iniciando onboarding orquestrado · 8 skills em sequência</tspan></text>
+
+    <!-- 8 skills, each on its own line -->
+    <text x="48" y="266" class="line"><tspan class="check">✓</tspan> <tspan class="skill">deep-company-analyser</tspan>      <tspan class="label">empresa, dores, linguagem do cliente</tspan></text>
+    <text x="48" y="294" class="line"><tspan class="check">✓</tspan> <tspan class="skill">value-prop-lister</tspan>          <tspan class="label">value props extraídas do site</tspan></text>
+    <text x="48" y="322" class="line"><tspan class="check">✓</tspan> <tspan class="skill">offer-definer</tspan>              <tspan class="label">ofertas outcome-focused</tspan></text>
+    <text x="48" y="350" class="line"><tspan class="check">✓</tspan> <tspan class="skill">icp-definer</tspan>                <tspan class="label">3 ICPs trigger-based priorizados</tspan></text>
+    <text x="48" y="378" class="line"><tspan class="check">✓</tspan> <tspan class="skill">persona-definer</tspan>            <tspan class="label">buyer personas no nível de contato</tspan></text>
+    <text x="48" y="406" class="line"><tspan class="check">✓</tspan> <tspan class="skill">competitor-finder</tspan>          <tspan class="label">posicionamento e diferenciação</tspan></text>
+    <text x="48" y="434" class="line"><tspan class="check">✓</tspan> <tspan class="skill">tam-sam-som-sizer</tspan>          <tspan class="label">3 cenários (conservador/realista/agressivo)</tspan></text>
+    <text x="48" y="462" class="line"><tspan class="check">✓</tspan> <tspan class="skill">pain-identifier</tspan>            <tspan class="label">growth signals · tech stack · hiring</tspan></text>
+
+    <text x="28" y="496" class="line"><tspan class="accent">→</tspan> <tspan class="skill">outreach-brief.md</tspan> <tspan class="meta">gerado · 47 KB · próxima sessão carrega via hook SessionStart</tspan></text>
+  </g>
+
+  <!-- Subtle border highlight -->
+  <rect width="1000" height="540" rx="14" fill="none" stroke="#3a2e25" stroke-width="1"/>
+</svg>

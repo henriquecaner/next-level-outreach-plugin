@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="Next Level B2B Outreach — social preview">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0c"/>
+      <stop offset="50%" stop-color="#15110e"/>
+      <stop offset="100%" stop-color="#221a14"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97757"/>
+      <stop offset="100%" stop-color="#F4A580"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D97757" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#D97757" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F4A580" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F4A580" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="dotGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <circle cx="160" cy="120" r="380" fill="url(#glow1)"/>
+  <circle cx="1120" cy="540" r="420" fill="url(#glow2)"/>
+
+  <!-- Frame border -->
+  <rect x="40" y="40" width="1200" height="560" rx="16" fill="none" stroke="#2a221c" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Top pill -->
+  <g transform="translate(80, 90)">
+    <rect x="0" y="0" width="220" height="34" rx="17" fill="none" stroke="#D97757" stroke-width="1.2" opacity="0.8"/>
+    <circle cx="17" cy="17" r="3.5" fill="#D97757"/>
+    <text x="32" y="22" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13" font-weight="700" fill="#D97757" letter-spacing="2">CLAUDE CODE PLUGIN</text>
+  </g>
+
+  <!-- Title -->
+  <text x="80" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif" font-size="84" font-weight="800" fill="#f5f0eb" letter-spacing="-2.5">Next Level</text>
+  <text x="80" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif" font-size="84" font-weight="800" fill="#f5f0eb" letter-spacing="-2.5">B2B Outreach</text>
+
+  <!-- Accent bar -->
+  <rect x="80" y="340" width="160" height="4" fill="url(#accent)"/>
+
+  <!-- Tagline -->
+  <text x="80" y="396" font-family="-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif" font-size="26" font-weight="500" fill="#c9bfb5">
+    <tspan fill="#f5f0eb" font-weight="700">40 skills</tspan>
+    <tspan>  ·  briefing canônico</tspan>
+  </text>
+  <text x="80" y="432" font-family="-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif" font-size="26" font-weight="500" fill="#c9bfb5">agent strategist  ·  hook SessionStart</text>
+
+  <!-- Sub tagline -->
+  <text x="80" y="486" font-family="-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif" font-size="18" fill="#7a716a">
+    Tunado para lemlist  ·  agnóstico de plataforma
+  </text>
+  <text x="80" y="512" font-family="-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif" font-size="18" fill="#7a716a">
+    Outreach  ·  Apollo  ·  HeyReach  ·  Smartlead  ·  Salesloft  ·  La Growth Machine
+  </text>
+
+  <!-- Bottom-left tags -->
+  <g transform="translate(80, 552)" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1">
+    <g>
+      <rect x="0" y="0" width="120" height="30" rx="6" fill="#1a1410" stroke="#3a2e25"/>
+      <text x="60" y="20" fill="#D97757" text-anchor="middle">/onboard</text>
+    </g>
+    <g transform="translate(132, 0)">
+      <rect x="0" y="0" width="140" height="30" rx="6" fill="#1a1410" stroke="#3a2e25"/>
+      <text x="70" y="20" fill="#c9bfb5" text-anchor="middle">@strategist</text>
+    </g>
+    <g transform="translate(284, 0)">
+      <rect x="0" y="0" width="160" height="30" rx="6" fill="#1a1410" stroke="#3a2e25"/>
+      <text x="80" y="20" fill="#c9bfb5" text-anchor="middle">Cowork-ready</text>
+    </g>
+    <g transform="translate(456, 0)">
+      <rect x="0" y="0" width="110" height="30" rx="6" fill="#1a1410" stroke="#3a2e25"/>
+      <text x="55" y="20" fill="#c9bfb5" text-anchor="middle">MIT</text>
+    </g>
+  </g>
+
+  <!-- Right side: 40-dot grid (8 x 5) -->
+  <g transform="translate(880, 200)">
+    <text x="0" y="-22" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13" font-weight="700" fill="#7a716a" letter-spacing="2.5">40 SKILLS</text>
+    <g fill="#D97757">
+      <circle cx="0" cy="0" r="9" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="44" cy="0" r="9" opacity="0.85"/>
+      <circle cx="88" cy="0" r="9" opacity="0.95"/>
+      <circle cx="132" cy="0" r="9" opacity="0.7"/>
+      <circle cx="176" cy="0" r="9" opacity="0.9"/>
+      <circle cx="220" cy="0" r="9" opacity="0.6"/>
+      <circle cx="264" cy="0" r="9" opacity="0.8"/>
+      <circle cx="308" cy="0" r="9" opacity="0.95"/>
+
+      <circle cx="0" cy="44" r="9" opacity="0.6"/>
+      <circle cx="44" cy="44" r="9" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="88" cy="44" r="9" opacity="0.7"/>
+      <circle cx="132" cy="44" r="9" opacity="0.95"/>
+      <circle cx="176" cy="44" r="9" opacity="0.8"/>
+      <circle cx="220" cy="44" r="9" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="264" cy="44" r="9" opacity="0.7"/>
+      <circle cx="308" cy="44" r="9" opacity="0.85"/>
+
+      <circle cx="0" cy="88" r="9" opacity="0.85"/>
+      <circle cx="44" cy="88" r="9" opacity="0.7"/>
+      <circle cx="88" cy="88" r="9" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="132" cy="88" r="9" opacity="0.6"/>
+      <circle cx="176" cy="88" r="9" opacity="0.95"/>
+      <circle cx="220" cy="88" r="9" opacity="0.8"/>
+      <circle cx="264" cy="88" r="9" opacity="0.95"/>
+      <circle cx="308" cy="88" r="9" opacity="0.7"/>
+
+      <circle cx="0" cy="132" r="9" opacity="0.7"/>
+      <circle cx="44" cy="132" r="9" opacity="0.95"/>
+      <circle cx="88" cy="132" r="9" opacity="0.85"/>
+      <circle cx="132" cy="132" r="9" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="176" cy="132" r="9" opacity="0.6"/>
+      <circle cx="220" cy="132" r="9" opacity="0.85"/>
+      <circle cx="264" cy="132" r="9" opacity="0.95"/>
+      <circle cx="308" cy="132" r="9" opacity="0.8"/>
+
+      <circle cx="0" cy="176" r="9" opacity="0.95"/>
+      <circle cx="44" cy="176" r="9" opacity="0.7"/>
+      <circle cx="88" cy="176" r="9" opacity="0.85"/>
+      <circle cx="132" cy="176" r="9" opacity="0.6"/>
+      <circle cx="176" cy="176" r="9" opacity="0.95" filter="url(#dotGlow)"/>
+      <circle cx="220" cy="176" r="9" opacity="0.7"/>
+      <circle cx="264" cy="176" r="9" opacity="0.85"/>
+      <circle cx="308" cy="176" r="9" opacity="0.95"/>
+    </g>
+  </g>
+
+  <!-- Author footer -->
+  <g transform="translate(880, 552)">
+    <text x="0" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif" font-size="14" fill="#7a716a">por</text>
+    <text x="36" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif" font-size="14" font-weight="700" fill="#c9bfb5">Henrique Caner</text>
+    <text x="200" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13" fill="#7a716a">github.com/henriquecaner</text>
+  </g>
+</svg>

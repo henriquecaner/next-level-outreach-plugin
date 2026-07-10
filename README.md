@@ -1,50 +1,50 @@
 <div align="center">
 
-<a href="https://github.com/henriquecaner/next-level-outreach">
-  <img src="../.github/assets/hero.png" alt="Next Level B2B Outreach — 40 Claude Code skills · briefing canônico · agent strategist" width="100%"/>
+<a href="https://github.com/henriquecaner/next-level-outreach-plugin">
+  <img src=".github/assets/hero.png" alt="Next Level B2B Outreach — 40 Claude Code skills · canonical briefing · agent strategist" width="100%"/>
 </a>
 
 # Next Level B2B Outreach
 
-**Plugin para Claude Code com 40 skills de outbound B2B + briefing canônico que persiste entre sessões.**
+**A Claude Code plugin with 40 B2B outbound skills plus a canonical briefing that persists across sessions.**
 
-Slug: `nl-outreach` · Briefing da empresa preenchido uma vez, carregado em toda
-sessão por um hook. Agent strategist para planos compostos. ZIPs prontos para
-upload no Claude Cowork.
+Slug: `nl-outreach` · Fill in the company briefing once, and a hook loads it into
+every session. An agent strategist handles multi-step plans. Ready-to-upload ZIPs
+for Claude Cowork.
 
-Tunado para **lemlist**, mas funciona igualmente bem com qualquer plataforma de cold email automatizado e LinkedIn DM personalizado (Outreach, Salesloft, Apollo, HeyReach, Smartlead, La Growth Machine e similares).
+Tuned for **lemlist**, but it works just as well with any automated cold email and personalized LinkedIn DM platform (Outreach, Salesloft, Apollo, HeyReach, Smartlead, La Growth Machine, and the like).
 
-Com o MCP oficial do lemlist conectado, o Claude monta e ativa a cadência direto na ferramenta, não só escreve a copy. Veja [Orquestração via MCP](#orquestra%C3%A7%C3%A3o-via-mcp-lemlist).
+With lemlist's official MCP connected, Claude builds and launches the cadence inside the tool itself, not just the copy. See [Orchestration via MCP](#orchestration-via-mcp-lemlist).
 
-[![Skills](https://img.shields.io/badge/skills-40-purple)](#cat%C3%A1logo-de-skills)
+[![Skills](https://img.shields.io/badge/skills-40-purple)](#skill-catalog)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-D97757)](https://docs.claude.com/en/docs/claude-code)
-[![Claude Cowork](https://img.shields.io/badge/Claude%20Cowork-ready-D97757)](#instala%C3%A7%C3%A3o)
+[![Claude Cowork](https://img.shields.io/badge/Claude%20Cowork-ready-D97757)](#installation)
 
-[Quickstart](#quickstart-60-segundos) · [Download](#download) · [Skills](#cat%C3%A1logo-de-skills) · [MCP](#orquestra%C3%A7%C3%A3o-via-mcp-lemlist) · [Instalação](#instala%C3%A7%C3%A3o) · [Compatibilidade](#compatibilidade) · [Autor](#autor)
+[Quickstart](#quickstart-60-seconds) · [Download](#download) · [Skills](#skill-catalog) · [MCP](#orchestration-via-mcp-lemlist) · [Installation](#installation) · [Compatibility](#compatibility) · [Author](#author)
 
 </div>
 
 ---
 
-## O que é
+## What it is
 
-Outbound B2B exige muito contexto repetido. A cada sessão com Claude você reexplica a mesma empresa: ICP, persona, value props, ofertas, competidores, dores. Tempo perdido, e inconsistência entre os artefatos que cada skill produz.
+B2B outbound runs on context you repeat constantly. Every session with Claude, you re-explain the same company: ICP, persona, value props, offers, competitors, pains. Time lost, plus drift between the artifacts each skill produces.
 
-**Next Level B2B Outreach** resolve isso em dois pedaços. O command `/nl-outreach:onboard` invoca 8 skills em sequência (deep-company-analyser, value-prop-lister, offer-definer, icp-definer, persona-definer, competitor-finder, tam-sam-som-sizer, pain-identifier) e grava o resultado em `outreach-brief.md`. O hook `SessionStart` carrega esse briefing toda vez que você abre uma sessão. Claude já começa sabendo quem você é, quem atende, o que vende.
+**Next Level B2B Outreach** fixes this in two parts. The `/nl-outreach:onboard` command invokes 8 skills in sequence (deep-company-analyser, value-prop-lister, offer-definer, icp-definer, persona-definer, competitor-finder, tam-sam-som-sizer, pain-identifier) and writes the result to `outreach-brief.md`. The `SessionStart` hook loads that briefing every time you open a session. Claude starts already knowing who you are, who you sell to, and what you sell.
 
-Você descreve a empresa uma vez. Depois disso, qualquer das 40 skills (copy de cold email, análise de pipeline, sequência de LinkedIn, debugging de n8n) já recebe o contexto pronto. Sem reperguntar.
-
----
-
-## Por que isso importa
-
-A maioria das skills de outbound vive isolada. Você abre uma para escrever cold email, fecha, abre outra para definir ICP, fecha. Cada uma pede o briefing do zero. Resultado: copy que não bate com a estratégia, ICP que muda de skill para skill, e você reconciliando tudo no meio.
-
-`nl-outreach` trata o briefing como fonte única. O onboarding alimenta um arquivo só, e as outras skills leem dele. Mude algo no brief (nova value prop, persona ajustada, competidor novo) e todas as skills usam a versão atualizada na sessão seguinte. Não é orquestração mágica. É arquivo no disco que o hook injeta no contexto.
+You describe the company once. After that, any of the 40 skills (cold email copy, pipeline analysis, a LinkedIn sequence, n8n debugging) receives the context ready to go. No re-asking.
 
 ---
 
-## Funciona com qualquer ferramenta de cold outreach
+## Why it matters
+
+Most outbound skills live in isolation. You open one to write a cold email, close it, open another to define an ICP, close it. Each one asks for the briefing from scratch. The result: copy that doesn't match the strategy, an ICP that shifts from skill to skill, and you reconciling everything by hand.
+
+`nl-outreach` treats the briefing as a single source. Onboarding feeds one file, and the other skills read from it. Change something in the brief (a new value prop, an adjusted persona, a new competitor) and every skill uses the updated version in the next session. No magic orchestration. It's a file on disk that the hook injects into context.
+
+---
+
+## Works with any cold outreach tool
 
 <div align="center">
 
@@ -63,85 +63,85 @@ A maioria das skills de outbound vive isolada. Você abre uma para escrever cold
 
 </div>
 
-O plugin foi escrito a partir da prática de outbound com **lemlist**. Várias skills referenciam o fluxo dessa ferramenta diretamente (filtros, signals, people database, integração via n8n e API). Para quem usa lemlist, o encaixe é menu por menu — vai funcionar muito bem.
+The plugin was written out of hands-on outbound with **lemlist**. Several skills reference that tool's flow directly (filters, signals, people database, integration via n8n and API). For lemlist users, the fit is menu-for-menu and works great.
 
-A lógica de fundo das skills (priorização de ICP, definição de persona, sequência de mensagens, ângulos de copy, benchmarks de reply rate, scripts de cold call, handling de objeção) é independente de plataforma. Funciona com qualquer stack de cold outreach que suporte automação e personalização. Equivalentes diretos onde aplicar o plugin:
+The reasoning behind the skills (ICP prioritization, persona definition, message sequencing, copy angles, reply-rate benchmarks, cold-call scripts, objection handling) is platform-independent. It works with any cold outreach stack that supports automation and personalization. Direct equivalents where the plugin applies:
 
-| Categoria | Ferramentas equivalentes |
+| Category | Equivalent tools |
 |---|---|
-| **Cold email** (sequência automatizada e personalizada) | lemlist, Outreach, Salesloft, Apollo, Reply.io, Smartlead, Instantly, Salesforge |
-| **LinkedIn DM** (envio automatizado pós-conexão) | lemlist, HeyReach, La Growth Machine, Skylead, Dripify, Zopto |
+| **Cold email** (automated, personalized sequences) | lemlist, Outreach, Salesloft, Apollo, Reply.io, Smartlead, Instantly, Salesforge |
+| **LinkedIn DM** (automated post-connection sending) | lemlist, HeyReach, La Growth Machine, Skylead, Dripify, Zopto |
 | **Enrichment / prospecting** | lemlist, Apollo, Clay, Hunter, ZoomInfo, Dropcontact |
 | **Workflow automation** | n8n, Zapier, Make, Workato |
 
-Quando uma skill der um passo-a-passo com nome de menu específico de lemlist (ex: "Signals → Funding raised"), traduza para o equivalente da ferramenta que você usa. A lógica das skills (o "o quê" e o "porquê") não muda. Só o "onde clicar".
+When a skill gives you a step-by-step with a lemlist-specific menu name (e.g. "Signals → Funding raised"), translate it to the equivalent in your tool. The logic of the skills (the "what" and the "why") doesn't change. Only the "where to click" does.
 
 ---
 
 ## Highlights
 
-- **40 skills** cobrindo outbound, copywriting, ICP/persona, pesquisa de mercado, automação n8n e analytics
-- **Tool-agnostic** — tunado para lemlist, mas funciona com qualquer ferramenta de cold email + LinkedIn DM (Outreach, Apollo, HeyReach, Smartlead, Salesloft, etc.)
-- **Onboarding em 8 etapas** que materializa um briefing único (`outreach-brief.md`)
-- **Hook `SessionStart`** carrega o brief automaticamente no começo de cada sessão
-- **Agent `outreach-strategist`** age como Head of Growth virtual e coordena skills múltiplas
-- **Command `/nl-outreach:onboard`** como ponto de entrada para setup inicial
-- **Distribuição interna**: Claude Code CLI via `--plugin-dir plugin/` ou ZIP para Claude Cowork
-- **40 ZIPs separados** para upload individual no Cowork (skill por skill)
-- **Orquestração via MCP**: com o MCP oficial do lemlist conectado, o Claude constrói e ativa a campanha direto no lemlist (campanha, steps, condições, schedule e leads)
+- **40 skills** covering outbound, copywriting, ICP/persona, market research, n8n automation, and analytics
+- **Tool-agnostic** — tuned for lemlist, but works with any cold email plus LinkedIn DM tool (Outreach, Apollo, HeyReach, Smartlead, Salesloft, etc.)
+- **8-step onboarding** that produces a single briefing (`outreach-brief.md`)
+- **`SessionStart` hook** loads the brief automatically at the start of each session
+- **`outreach-strategist` agent** acts as a virtual Head of Growth and coordinates multiple skills
+- **`/nl-outreach:onboard` command** as the entry point for initial setup
+- **Distribution**: Claude Code CLI via `--plugin-dir` or a ZIP for Claude Cowork
+- **40 separate ZIPs** for individual upload to Cowork (skill by skill)
+- **Orchestration via MCP**: with lemlist's official MCP connected, Claude builds and launches the campaign directly in lemlist (campaign, steps, conditions, schedule, and leads)
 
 ---
 
-## Quickstart (60 segundos)
+## Quickstart (60 seconds)
 
 ```bash
-git clone https://github.com/henriquecaner/next-level-outreach.git
-cd next-level-outreach
-claude --plugin-dir plugin
+git clone https://github.com/henriquecaner/next-level-outreach-plugin.git
+cd next-level-outreach-plugin
+claude --plugin-dir .
 ```
 
-Dentro da sessão:
+Inside the session:
 
 ```
 /nl-outreach:onboard
 ```
 
-O command pergunta onde salvar o brief, coleta o contexto da empresa (em massa ou guiado) e roda 8 skills em sequência. Ao final, você tem um `outreach-brief.md`. Da próxima sessão em diante, o hook `SessionStart` carrega ele automaticamente.
+The command asks where to save the brief, collects the company context (in bulk or guided), and runs 8 skills in sequence. At the end you have an `outreach-brief.md`. From the next session on, the `SessionStart` hook loads it automatically.
 
-Para testar uma skill específica:
+To test a specific skill:
 
 ```
 /nl-outreach:icp-definer
-/nl-outreach:cold-call-script Head of Sales em SaaS Series A
+/nl-outreach:cold-call-script Head of Sales at a Series A SaaS
 /nl-outreach:copywriting-first-touch
 ```
 
-### Demo do onboarding
+### Onboarding demo
 
 <div align="center">
-  <img src="../.github/assets/demo.svg" alt="Demo do /nl-outreach:onboard rodando 8 skills em sequência e gerando outreach-brief.md" width="100%"/>
+  <img src=".github/assets/demo.svg" alt="Demo of /nl-outreach:onboard running 8 skills in sequence and generating outreach-brief.md" width="100%"/>
 </div>
 
 ---
 
 ## Download
 
-Releases ficam em [GitHub Releases](https://github.com/henriquecaner/next-level-outreach/releases/latest). O repositório é privado, então o acesso exige permissão e `gh auth status` autenticado.
+The primary path is the CLI clone above, which works right away. Packaged ZIPs (for Claude Cowork) are published under [GitHub Releases](https://github.com/henriquecaner/next-level-outreach-plugin/releases/latest).
 
-### v1.1.1 — release atual
+Each release ships two assets:
 
-| Asset | Tamanho | Para que serve |
+| Asset | Size | What it's for |
 |---|---|---|
-| [`nl-outreach-1.1.1.zip`](https://github.com/henriquecaner/next-level-outreach/releases/download/v1.1.1/nl-outreach-1.1.1.zip) | ~180 KB | Plugin completo. Sobe como plugin organizacional no Claude Cowork |
-| [`nl-outreach-1.1.1-skills-individual.zip`](https://github.com/henriquecaner/next-level-outreach/releases/download/v1.1.1/nl-outreach-1.1.1-skills-individual.zip) | ~169 KB | Bundle com 40 ZIPs separados. Sobe skill por skill em **Customize → Skills** |
+| `nl-outreach-<version>.zip` | ~180 KB | Full plugin. Upload as an organizational plugin in Claude Cowork |
+| `nl-outreach-<version>-skills-individual.zip` | ~169 KB | Bundle of 40 separate ZIPs. Upload skill by skill under **Customize → Skills** |
 
-A última release sempre fica em [releases/latest](https://github.com/henriquecaner/next-level-outreach/releases/latest).
+See [Packaging](#packaging) for how releases are cut.
 
 ---
 
-## Como funciona
+## How it works
 
-O fluxo padrão é: rodar `/nl-outreach:onboard` uma vez, deixar o brief pronto, depois invocar skills conforme a necessidade do dia. Quando você precisa de um plano composto (várias skills em ordem específica), aciona o agent `outreach-strategist`. Ele lê o brief, decide quais skills aplicar e em que sequência, e devolve um plano que você aprova ou ajusta antes de rodar.
+The standard flow is: run `/nl-outreach:onboard` once, get the brief ready, then invoke skills as the day requires. When you need a composed plan (several skills in a specific order), call the `outreach-strategist` agent. It reads the brief, decides which skills to apply and in what sequence, and hands back a plan you approve or adjust before running.
 
 ```
 /nl-outreach:onboard
@@ -156,363 +156,354 @@ O fluxo padrão é: rodar `/nl-outreach:onboard` uma vez, deixar o brief pronto,
    └─ pain-identifier
                                           │
                                           ▼
-                            hook SessionStart (toda sessão)
+                            SessionStart hook (every session)
                                           │
                                           ▼
-                  39 skills restantes + agent strategist
-                  recebem o brief como contexto pronto
+                  the remaining 39 skills + strategist agent
+                  receive the brief as ready context
 ```
 
 ---
 
-## Orquestração via MCP (lemlist)
+## Orchestration via MCP (lemlist)
 
-As skills desenham a estratégia e escrevem a copy. Com o [MCP oficial do lemlist](https://developer.lemlist.com/mcp/setup) conectado ao Claude Code ou ao Cowork, o Claude vai além e constrói a cadência direto no lemlist: cria a campanha, os steps de email e LinkedIn, as condições do fluxo, o schedule e sobe os leads. Você para de copiar e colar no editor.
+The skills design the strategy and write the copy. With [lemlist's official MCP](https://developer.lemlist.com/mcp/setup) connected to Claude Code or Cowork, Claude goes further and builds the cadence directly in lemlist: it creates the campaign, the email and LinkedIn steps, the flow conditions, the schedule, and uploads the leads. You stop copy-pasting into the editor.
 
-O fluxo vira design-to-deploy:
+The flow becomes design-to-deploy:
 
 ```
-/nl-outreach:onboard            →  brief da empresa
-outbound-campaign-architect     →  arquitetura da sequência
-skills de copy                  →  mensagens por step
-        │  (você aprova)
+/nl-outreach:onboard            →  company brief
+outbound-campaign-architect     →  sequence architecture
+copy skills                     →  messages per step
+        │  (you approve)
         ▼
-MCP do lemlist                  →  campanha montada, leads subidos, cadência ativa
+lemlist MCP                     →  campaign built, leads uploaded, cadence live
 ```
 
-A cadência do lemlist é nativa de ponta a ponta: aquecimento no LinkedIn (visita, curtida, follow, endorse, conexão), email e DM combinados, condições por aceite de conexão e por email válido, e tarefas manuais para o que sai da automação. Os limites diários do LinkedIn e o aquecimento de caixa continuam valendo, e o ritmo seguro é respeitado em vez de atropelado.
+The lemlist cadence is native end to end: LinkedIn warming (visit, like, follow, endorse, connect), email and DM combined, conditions on connection accepted and email valid, and manual tasks for whatever falls outside automation. LinkedIn's daily limits and inbox warming still apply, and a safe pace is respected rather than bulldozed.
 
-Para outras ferramentas (Apollo, HeyReach, Smartlead e companhia), as skills seguem gerando a estratégia e a copy; a execução fica manual ou via automação própria (n8n, Zapier, Make).
+For other tools (Apollo, HeyReach, Smartlead, and the like), the skills still generate the strategy and copy; execution stays manual or runs through your own automation (n8n, Zapier, Make).
 
 ---
 
-## Como invocar uma skill
+## How to invoke a skill
 
-Skills de plugin são namespaced. Todas ficam disponíveis como `/nl-outreach:<nome-da-skill>`:
+Plugin skills are namespaced. They're all available as `/nl-outreach:<skill-name>`:
 
 ```
 /nl-outreach:icp-definer
-/nl-outreach:cold-call-script Head of Sales em SaaS Series A
+/nl-outreach:cold-call-script Head of Sales at a Series A SaaS
 /nl-outreach:copywriting-first-touch
 ```
 
-O Claude também invoca skills automaticamente quando o pedido bate com a `description` do `SKILL.md`. Você não precisa lembrar do nome exato.
+Claude also invokes skills automatically when your request matches the `description` in the `SKILL.md`. You don't have to remember the exact name.
 
 ---
 
-## Catálogo de skills
+## Skill catalog
 
-### Setup e dimensionamento (extensões locais)
+### Setup and sizing
 
-| Skill | O que faz |
+| Skill | What it does |
 |---|---|
-| `outreach-onboarding` | Orquestra setup inicial: pergunta onde salvar brief, coleta contexto, invoca 8 skills em sequência, materializa `outreach-brief.md` |
-| `tam-sam-som-sizer` | Calcula TAM/SAM/SOM com top-down e bottom-up, gera 3 cenários (conservador/realista/agressivo) e implicações de capacity |
+| `outreach-onboarding` | Orchestrates initial setup: asks where to save the brief, collects context, invokes 8 skills in sequence, produces `outreach-brief.md` |
+| `tam-sam-som-sizer` | Calculates TAM/SAM/SOM top-down and bottom-up, generates 3 scenarios (conservative/realistic/aggressive) and capacity implications |
 
-### Estratégia e pesquisa
+### Strategy and research
 
-| Skill | O que faz |
+| Skill | What it does |
 |---|---|
-| `icp-definer` | Define e prioriza ICPs estreitos (trigger-based, não demográficos) para outbound |
-| `persona-definer` | Identifica e prioriza buyer personas no nível de contato |
-| `persona-insights-analysis` | Extrai inteligência de persona a partir de transcrições de calls |
-| `competitor-finder` | Análise competitiva, posicionamento e ângulos de diferenciação |
-| `deep-company-analyser` | Deep-dive em uma conta — pains, triggers, linguagem do cliente |
-| `market-research-edp` | Pesquisa de mercado SaaS focada em Existential Data Points |
-| `pain-identifier` | Mapeia pains baseados em sinais de growth, tech stack e hiring |
-| `trigger-finder` | Detecta eventos-gatilho (funding, hiring, M&A, mudança de tool) |
-| `niche-data-finder` | Encontra fontes de dados B2B com sinal de buying intent |
+| `icp-definer` | Defines and prioritizes narrow ICPs (trigger-based, not demographic) for outbound |
+| `persona-definer` | Identifies and prioritizes buyer personas at the contact level |
+| `persona-insights-analysis` | Extracts persona intelligence from call transcripts |
+| `competitor-finder` | Competitive analysis, positioning, and angles of differentiation |
+| `deep-company-analyser` | Deep-dive on one account — pains, triggers, customer language |
+| `market-research-edp` | SaaS market research focused on Existential Data Points |
+| `pain-identifier` | Maps pains based on growth signals, tech stack, and hiring |
+| `trigger-finder` | Detects trigger events (funding, hiring, M&A, tool changes) |
+| `niche-data-finder` | Finds B2B data sources with buying-intent signal |
 
-### Targeting e list building
+### Targeting and list building
 
-| Skill | O que faz |
+| Skill | What it does |
 |---|---|
-| `company-finder` | Traduz ICP em filtros para encontrar empresas |
-| `people-finder` | Configura people database para encontrar contatos |
-| `list-builder` | Constrói listas de prospects a partir do ICP |
-| `value-prop-lister` | Extrai e organiza todas as value props de um site |
-| `offer-definer` | Transforma feature lists em ofertas outcome-focused |
+| `company-finder` | Translates the ICP into filters to find companies |
+| `people-finder` | Configures a people database to find contacts |
+| `list-builder` | Builds prospect lists from the ICP |
+| `value-prop-lister` | Extracts and organizes all value props from a website |
+| `offer-definer` | Turns feature lists into outcome-focused offers |
 
 ### Copywriting
 
-| Skill | O que faz |
+| Skill | What it does |
 |---|---|
-| `copywriting-first-touch` | Primeiro email da sequência (cold) |
-| `copywriting-follow-up` | Follow-ups após no-reply |
-| `copywriting-ic-sequence` | Sequência de 3 emails para Individual Contributors |
-| `copywriting-manager-sequence` | Sequência de 3 emails para Managers |
-| `copywriting-vp-sequence` | Sequência de 3 emails para VP-level |
-| `copywriting-refiner` | Auditoria estrita e reescrita contra checklist de qualidade |
-| `copywriting-analyzer` | Score e benchmark contra critérios de 8.5%+ reply rate |
-| `cta-designer` | CTAs personalizados que abrem conversa em vez de pedir reunião |
+| `copywriting-first-touch` | First email in the sequence (cold) |
+| `copywriting-follow-up` | Follow-ups after no reply |
+| `copywriting-ic-sequence` | 3-email sequence for Individual Contributors |
+| `copywriting-manager-sequence` | 3-email sequence for Managers |
+| `copywriting-vp-sequence` | 3-email sequence for VP-level |
+| `copywriting-refiner` | Strict audit and rewrite against a quality checklist |
+| `copywriting-analyzer` | Scores and benchmarks against 8.5%+ reply-rate criteria |
+| `cta-designer` | Personalized CTAs that open a conversation instead of asking for a meeting |
 
-### LinkedIn e cold call
+### LinkedIn and cold call
 
-| Skill | O que faz |
+| Skill | What it does |
 |---|---|
-| `linkedin-outbound-angle` | Lê perfil e propõe ângulo de ataque |
-| `linkedin-sequence` | Sequência de 2 DMs pós-conexão |
-| `cold-call-script` | Script de cold call com framework de 6 partes |
+| `linkedin-outbound-angle` | Reads a profile and proposes an angle of attack |
+| `linkedin-sequence` | 2-DM post-connection sequence |
+| `cold-call-script` | Cold-call script with a 6-part framework |
 
-### Estratégia de campanha
+### Campaign strategy
 
-| Skill | O que faz |
+| Skill | What it does |
 |---|---|
-| `campaign-angle-finder` | Gera 3 ângulos distintos para uma sequência |
-| `outbound-campaign-architect` | Desenha sequência completa baseada em ICP, canais e dados de campanha |
-| `gtm-action-thinker` | Estressa ideias GTM até o limite (ideia + execução) |
+| `campaign-angle-finder` | Generates 3 distinct angles for a sequence |
+| `outbound-campaign-architect` | Designs a full sequence based on ICP, channels, and campaign data |
+| `gtm-action-thinker` | Stress-tests GTM ideas to the limit (idea + execution) |
 
-### Resposta, pipeline e analytics
+### Reply, pipeline, and analytics
 
-| Skill | O que faz |
+| Skill | What it does |
 |---|---|
-| `reply-handler` | Como responder a réplicas, objeções e curiosos |
-| `outbound-analyst` | Benchmark contra dados reais de 244K+ campanhas |
-| `pipeline-analysis` | Análise de pipeline com dashboard visual |
+| `reply-handler` | How to respond to replies, objections, and the curious |
+| `outbound-analyst` | Benchmarks against real data from 244K+ campaigns |
+| `pipeline-analysis` | Pipeline analysis with a visual dashboard |
 
-### CRM e sales ops
+### CRM and sales ops
 
-| Skill | O que faz |
+| Skill | What it does |
 |---|---|
-| `crm-duplicate-detector` | Detecta, pontua e resolve duplicatas em CRM |
-| `claap-sales-opportunity-detector` | Lê transcripts de calls Claap atrás de upsell/expansion |
+| `crm-duplicate-detector` | Detects, scores, and resolves CRM duplicates |
+| `claap-sales-opportunity-detector` | Reads Claap call transcripts for upsell/expansion |
 
-### Automação
+### Automation
 
-| Skill | O que faz |
+| Skill | What it does |
 |---|---|
-| `n8n-workflow-builder` | Constrói workflows n8n exportáveis em JSON |
-| `n8n-debugger` | Debuga erros de n8n a partir de mensagem ou screenshot |
-| `website-scraper` | Scraping de site para CSV |
+| `n8n-workflow-builder` | Builds n8n workflows exportable as JSON |
+| `n8n-debugger` | Debugs n8n errors from a message or screenshot |
+| `website-scraper` | Scrapes a website to CSV |
 
-### Utilitárias
+### Utilities
 
-| Skill | O que faz |
+| Skill | What it does |
 |---|---|
-| `prompt-engineering` | Refina prompts soltos em prompts production-ready |
-| `slide-deck-builder` | Gera `.pptx` a partir de PDF/Word/texto |
+| `prompt-engineering` | Refines loose prompts into production-ready ones |
+| `slide-deck-builder` | Generates a `.pptx` from PDF/Word/text |
 
 ---
 
-## Componentes além das skills
+## Beyond the skills
 
-### Agent `outreach-strategist`
+### `outreach-strategist` agent
 
-Subagent que age como Head of Growth virtual. Coordena workflows multi-step que envolvem várias skills (plano de outbound completo, diagnóstico de campanha que não converte, pivô de ICP, expansion). Lê `outreach-brief.md` e sempre termina com próximo passo concreto + métrica de sucesso.
+A subagent that acts as a virtual Head of Growth. It coordinates multi-step workflows spanning several skills (a full outbound plan, diagnosing a campaign that isn't converting, an ICP pivot, expansion). It reads `outreach-brief.md` and always ends with a concrete next step plus a success metric.
 
-Para invocar: digite `/agents` e selecione `outreach-strategist`, ou peça "estratégia completa de outbound".
+To invoke: type `/agents` and select `outreach-strategist`, or ask for a "full outbound strategy."
 
-### Hook `SessionStart` — carregamento automático do brief
+### `SessionStart` hook — automatic brief loading
 
-Toda sessão Claude Code que tenha o plugin ativo dispara o script `scripts/load-outreach-brief.py`, que procura nesta ordem:
+Every Claude Code session with the plugin active runs the `scripts/load-outreach-brief.py` script, which looks in this order:
 
-1. `./outreach-brief.md` no CWD
-2. Path indicado em `./.outreach-brief-path` (ponteiro para outro local)
+1. `./outreach-brief.md` in the CWD
+2. The path in `./.outreach-brief-path` (a pointer to another location)
 3. `~/.claude/outreach/default/brief.md`
 
-Se encontrar: injeta o conteúdo como contexto adicional da sessão (até 60 KB). Se não encontrar: sugere rodar `/nl-outreach:onboard`.
+If found: it injects the content as extra session context (up to 60 KB). If not found: it suggests running `/nl-outreach:onboard`.
 
-### Command `/nl-outreach:onboard`
+### `/nl-outreach:onboard` command
 
-Alias curto para a skill `outreach-onboarding`. Equivalente a chamar a skill por extenso, mas mais rápido de digitar.
+A short alias for the `outreach-onboarding` skill. Equivalent to calling the skill by its full name, just faster to type.
 
 ---
 
-## Instalação
+## Installation
 
-### 1. Claude Code CLI — `--plugin-dir` (forma primária)
+### 1. Claude Code CLI — `--plugin-dir` (primary)
 
-Aponte o Claude Code para a pasta `plugin/` do repo clonado:
+Point Claude Code at the cloned repo (the plugin lives at the repo root):
 
 ```bash
-claude --plugin-dir /caminho/para/next-level-outreach/plugin
+claude --plugin-dir /path/to/next-level-outreach-plugin
 ```
 
-Recarregar após editar uma skill, sem reiniciar a sessão:
+Reload after editing a skill, without restarting the session:
 
 ```
 /reload-plugins
 ```
 
-### 2. Claude Code CLI — clone direto
+### 2. Claude Code CLI — direct clone
 
 ```bash
-git clone https://github.com/henriquecaner/next-level-outreach.git
-cd next-level-outreach
-claude --plugin-dir plugin
+git clone https://github.com/henriquecaner/next-level-outreach-plugin.git
+cd next-level-outreach-plugin
+claude --plugin-dir .
 ```
 
-### 3. Claude Cowork — admin (plugin completo via marketplace privada)
+### 3. Claude Cowork — admin (full plugin via private marketplace)
 
-1. Baixar [`nl-outreach-1.1.1.zip`](https://github.com/henriquecaner/next-level-outreach/releases/download/v1.1.1/nl-outreach-1.1.1.zip) (~180 KB, dentro do limite de 50 MB do Cowork)
-2. Abrir Claude Desktop → **Organization settings → Plugins**
-3. Clicar **Add plugins → Upload a file**
-4. Na primeira vez, deixar **Upload to a new marketplace** marcado e dar um nome (ex: `nl-outreach`)
-5. Arrastar `nl-outreach-1.1.1.zip` e clicar **Upload**
-6. Para liberar para a org, ir em **Plugins → nl-outreach → Enable**
+1. Download `nl-outreach-<version>.zip` from [Releases](https://github.com/henriquecaner/next-level-outreach-plugin/releases/latest) (~180 KB, within Cowork's 50 MB limit)
+2. Open Claude Desktop → **Organization settings → Plugins**
+3. Click **Add plugins → Upload a file**
+4. The first time, leave **Upload to a new marketplace** checked and give it a name (e.g. `nl-outreach`)
+5. Drag in the ZIP and click **Upload**
+6. To release it to the org, go to **Plugins → nl-outreach → Enable**
 
-Depois disso, qualquer membro da org vê o plugin em **Customize → Plugins** e ativa com um clique. As 40 skills aparecem no namespace `nl-outreach` automaticamente.
+After that, any org member sees the plugin under **Customize → Plugins** and enables it with one click. All 40 skills show up in the `nl-outreach` namespace automatically.
 
-### 4. Claude Cowork — usuário individual (skills avulsas via Customize)
+### 4. Claude Cowork — individual user (standalone skills via Customize)
 
-Útil quando você não é admin ou só quer 2-3 skills específicas:
+Useful when you're not an admin or only want 2-3 specific skills:
 
-1. Baixar [`nl-outreach-1.1.1-skills-individual.zip`](https://github.com/henriquecaner/next-level-outreach/releases/download/v1.1.1/nl-outreach-1.1.1-skills-individual.zip)
-2. Extrair o bundle — você terá 40 ZIPs separados (`outreach-onboarding.zip`, `icp-definer.zip`, etc.)
-3. No Claude Desktop, ícone de configurações → **Customize → Skills**
-4. Clicar **+ Create skill → Upload**
-5. Selecionar o ZIP da skill desejada
-6. Repetir para cada skill que quiser
+1. Download `nl-outreach-<version>-skills-individual.zip` from [Releases](https://github.com/henriquecaner/next-level-outreach-plugin/releases/latest)
+2. Extract the bundle — you'll get 40 separate ZIPs (`outreach-onboarding.zip`, `icp-definer.zip`, etc.)
+3. In Claude Desktop, settings icon → **Customize → Skills**
+4. Click **+ Create skill → Upload**
+5. Select the ZIP for the skill you want
+6. Repeat for each skill you want
 
-Skills uploadadas individualmente ficam privadas à sua conta (em planos Team/Enterprise você pode compartilhar com a org).
+Skills uploaded individually stay private to your account (on Team/Enterprise plans you can share them with the org).
 
 ---
 
-## Compatibilidade
+## Compatibility
 
-| Componente | Claude Code CLI | Cowork desktop | Notas |
+| Component | Claude Code CLI | Cowork desktop | Notes |
 |---|---|---|---|
-| 40 skills (`/nl-outreach:*`) | ✅ funciona | ✅ funciona | Markdown puro, universal |
-| Command `/nl-outreach:onboard` | ✅ | ✅ | Markdown, universal |
-| Agent `outreach-strategist` | ✅ acessível via `/agents` | ✅ acessível via `/agents` | Markdown, universal |
-| Hook `SessionStart` (script Python) | ✅ dispara automaticamente | ⚠️ pode não disparar | Limitação conhecida do Cowork ([#11509](https://github.com/anthropics/claude-code/issues/11509), [#27398](https://github.com/anthropics/claude-code/issues/27398)). Mitigação abaixo |
+| 40 skills (`/nl-outreach:*`) | ✅ works | ✅ works | Pure Markdown, universal |
+| `/nl-outreach:onboard` command | ✅ | ✅ | Markdown, universal |
+| `outreach-strategist` agent | ✅ via `/agents` | ✅ via `/agents` | Markdown, universal |
+| `SessionStart` hook (Python script) | ✅ fires automatically | ⚠️ may not fire | Known Cowork limitation ([#11509](https://github.com/anthropics/claude-code/issues/11509), [#27398](https://github.com/anthropics/claude-code/issues/27398)). Mitigation below |
 
-**Se o hook não disparar no Cowork** (o brief não é injetado automaticamente), o fallback é trivial:
+**If the hook doesn't fire in Cowork** (the brief isn't injected automatically), the fallback is trivial:
 
-- A skill `outreach-onboarding` detecta brief existente quando você roda ela
-- O agent `outreach-strategist` sempre lê `outreach-brief.md` no início via Read tool
-- Você pode forçar manualmente pedindo ao Claude: "carregue o `outreach-brief.md` como contexto da empresa"
+- The `outreach-onboarding` skill detects an existing brief when you run it
+- The `outreach-strategist` agent always reads `outreach-brief.md` up front via the Read tool
+- You can force it manually by asking Claude: "load `outreach-brief.md` as company context"
 
-O hook é uma conveniência. Se ele falhar, o plugin continua 100% funcional. Você só perde o auto-load no início da sessão.
+The hook is a convenience. If it fails, the plugin still works fully. You only lose the auto-load at session start.
 
-### Limitações conhecidas do Cowork (research preview)
+### Known Cowork limitations (research preview)
 
-- **Context budget de skills**: Cowork aloca ~2% do context window para skills. Com 40 skills no plugin, isso pode ser apertado em sessões longas. Desative skills que você não usa em **Customize → Plugins → nl-outreach**
-- **Plugin não montado no container**: bug ocasional ([#31542](https://github.com/anthropics/claude-code/issues/31542)) onde o plugin aparece como instalado/habilitado mas nem todas as skills carregam. Workaround: desabilitar e reabilitar o plugin
-- **Regulated workloads**: Anthropic recomenda não usar Cowork para dados regulados (saúde, financeiro estrito) por enquanto, dado que está em research preview com acesso à internet
+- **Skill context budget**: Cowork allocates ~2% of the context window to skills. With 40 skills in the plugin, that can get tight in long sessions. Disable skills you don't use under **Customize → Plugins → nl-outreach**
+- **Plugin not mounted in the container**: an occasional bug ([#31542](https://github.com/anthropics/claude-code/issues/31542)) where the plugin shows as installed/enabled but not all skills load. Workaround: disable and re-enable the plugin
+- **Regulated workloads**: Anthropic recommends against using Cowork for regulated data (healthcare, strict financial) for now, given it's in research preview with internet access
 
 ---
 
-## Empacotamento
+## Packaging
 
-**Fluxo recomendado**: o workflow `.github/workflows/release.yml` já cuida de empacotamento e publicação. Para cortar uma release nova:
+Cut a new release by tagging:
 
-1. Bump em `plugin/.claude-plugin/plugin.json`
-2. Adicionar entrada `## [X.Y.Z]` no `plugin/CHANGELOG.md`
+1. Bump the `version` field in `.claude-plugin/plugin.json`
+2. Add a `## [X.Y.Z]` entry to `CHANGELOG.md`
 3. `git tag vX.Y.Z && git push origin vX.Y.Z`
 
-O workflow lê a versão do `plugin.json`, monta os 2 ZIPs (plugin completo + bundle de 40 skills individuais), extrai release notes da seção do `CHANGELOG.md` e publica em `releases/tag/vX.Y.Z`. O plugin é empacotado de dentro de `plugin/`, então o conteúdo (`skills/`, `hooks/`, etc.) fica na raiz do ZIP; a `LICENSE` da raiz do repo é anexada à parte.
-
-Para regerar manualmente (caso queira testar antes de tagar), a partir da raiz do repo:
+To build the ZIPs manually (e.g. to test before tagging), from the repo root:
 
 ```bash
-VERSION=$(python3 -c "import json; print(json.load(open('plugin/.claude-plugin/plugin.json'))['version'])")
+VERSION=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")
 
-# plugin completo (conteúdo na raiz do ZIP) + LICENSE da raiz do repo
+# full plugin (contents at the ZIP root)
 mkdir -p dist
-( cd plugin && zip -rq "../dist/nl-outreach-${VERSION}.zip" \
+zip -rq "dist/nl-outreach-${VERSION}.zip" \
     .claude-plugin skills agents commands hooks scripts README.md CHANGELOG.md \
-    -x "*.DS_Store" "*.git*" )
-zip -q "dist/nl-outreach-${VERSION}.zip" LICENSE
+    -x "*.DS_Store" "*.git*"
 
-# skills individuais (cada skill em seu próprio ZIP)
+# individual skills (each skill in its own ZIP)
 mkdir -p dist/skills
-( cd plugin/skills && for d in */; do
-    zip -rq "../../dist/skills/${d%/}.zip" "${d%/}" -x "*.DS_Store"
+( cd skills && for d in */; do
+    zip -rq "../dist/skills/${d%/}.zip" "${d%/}" -x "*.DS_Store"
   done )
 
-# bundle (para upload em Customize → Skills do Cowork)
+# bundle (for upload under Cowork's Customize → Skills)
 ( cd dist && zip -rq "nl-outreach-${VERSION}-skills-individual.zip" skills )
 ```
 
 ---
 
-## Estrutura do plugin
+## Repo structure
 
 ```
-next-level-outreach/                 # monorepo (privado)
-├── plugin/                          # o plugin (esta pasta)
-│   ├── .claude-plugin/
-│   │   └── plugin.json              # manifest do plugin (name: nl-outreach)
-│   ├── skills/                      # 40 skills (cada uma tem seu SKILL.md)
-│   │   ├── outreach-onboarding/     # extensão local
-│   │   ├── tam-sam-som-sizer/       # extensão local
-│   │   ├── icp-definer/
-│   │   └── ...
-│   ├── agents/
-│   │   └── outreach-strategist.md   # Head of Growth virtual
-│   ├── commands/
-│   │   └── onboard.md               # alias /nl-outreach:onboard
-│   ├── hooks/
-│   │   └── hooks.json               # SessionStart hook
-│   ├── scripts/
-│   │   └── load-outreach-brief.py   # script Python do hook
-│   ├── README.md
-│   └── CHANGELOG.md
-├── engine/                          # motor de execução (Unipile/Cloudflare)
-├── strategy/                        # docs de produto
-├── dist/                            # ZIPs gerados (gitignored)
-├── LICENSE                          # proprietária (raiz do monorepo)
-└── README.md                        # visão geral do monorepo
+next-level-outreach-plugin/
+├── .claude-plugin/
+│   └── plugin.json              # plugin manifest (name: nl-outreach)
+├── skills/                      # 40 skills (each has its own SKILL.md)
+│   ├── outreach-onboarding/
+│   ├── tam-sam-som-sizer/
+│   ├── icp-definer/
+│   └── ...
+├── agents/
+│   └── outreach-strategist.md   # virtual Head of Growth
+├── commands/
+│   └── onboard.md               # /nl-outreach:onboard alias
+├── hooks/
+│   └── hooks.json               # SessionStart hook
+├── scripts/
+│   └── load-outreach-brief.py   # the hook's Python script
+├── README.md
+└── CHANGELOG.md
 ```
 
-Cada `SKILL.md` tem frontmatter YAML com `name` e `description`. O Claude usa a `description` para decidir quando invocar a skill automaticamente.
+Each `SKILL.md` has YAML frontmatter with a `name` and `description`. Claude uses the `description` to decide when to invoke the skill automatically.
 
 ---
 
-## Desenvolvimento
+## Development
 
-Editar uma skill existente:
+Edit an existing skill:
 
 ```bash
-$EDITOR plugin/skills/icp-definer/SKILL.md
+$EDITOR skills/icp-definer/SKILL.md
 ```
 
-Recarregar dentro da sessão Claude Code:
+Reload inside the Claude Code session:
 
 ```
 /reload-plugins
 ```
 
-Adicionar uma skill nova:
+Add a new skill:
 
 ```bash
-mkdir -p plugin/skills/minha-skill
-$EDITOR plugin/skills/minha-skill/SKILL.md
+mkdir -p skills/my-skill
+$EDITOR skills/my-skill/SKILL.md
 ```
 
-Testar antes de commitar:
+Test before committing:
 
 ```bash
-claude --plugin-dir plugin
-/nl-outreach:minha-skill
+claude --plugin-dir .
+/nl-outreach:my-skill
 ```
 
 ---
 
-## Versionamento
+## Versioning
 
-Versão atual: `1.1.1` (campo `version` em `plugin/.claude-plugin/plugin.json`).
+Current version: `1.1.1` (the `version` field in `.claude-plugin/plugin.json`).
 
-Suba esse campo a cada release interna. Sem ele, cada commit no Git conta como nova versão pelo SHA.
+Bump that field on each release. Without it, every Git commit counts as a new version by SHA.
 
-### Histórico
+### History
 
-- `1.1.1` — security: hardening do hook `SessionStart` contra path traversal via `.outreach-brief-path`. Polish: 40/40 frontmatters em EN, CI workflows, demo SVG animado. Sem mudança funcional pro usuário final
-- `1.1.0` — adiciona `outreach-onboarding`, `tam-sam-som-sizer`, agent `outreach-strategist`, command `/nl-outreach:onboard` e hook `SessionStart`. Plugin renomeado para **Next Level B2B Outreach** (slug `nl-outreach`).
-- `1.0.0` — release inicial com 38 skills (publicada como `outreach`)
+- `1.1.1` — security: hardened the `SessionStart` hook against path traversal via `.outreach-brief-path`. Polish: 40/40 frontmatters in EN, CI workflows, animated demo SVG. No functional change for the end user
+- `1.1.0` — adds `outreach-onboarding`, `tam-sam-som-sizer`, the `outreach-strategist` agent, the `/nl-outreach:onboard` command, and the `SessionStart` hook. Plugin renamed to **Next Level B2B Outreach** (slug `nl-outreach`)
+- `1.0.0` — initial release with 38 skills (published as `outreach`)
 
-Mudanças detalhadas em [CHANGELOG.md](./CHANGELOG.md).
-
----
-
-## Licença
-
-Proprietário — todos os direitos reservados. Ver [LICENSE](../LICENSE).
+Detailed changes in [CHANGELOG.md](./CHANGELOG.md).
 
 ---
 
-## Autor
+## License
+
+All rights reserved. © 2026 Henrique Caner.
+
+---
+
+## Author
 
 <div align="center">
 
@@ -523,6 +514,6 @@ Proprietário — todos os direitos reservados. Ver [LICENSE](../LICENSE).
 [![X](https://img.shields.io/badge/X-@hcaner-000000?logo=x&logoColor=white)](https://x.com/hcaner)
 [![Email](https://img.shields.io/badge/Email-henriquecaner@gmail.com-D14836?logo=gmail&logoColor=white)](mailto:henriquecaner@gmail.com)
 
-Feito para times que vivem em outbound e querem deixar Claude fazer o trabalho repetitivo.
+Built for teams that live in outbound and want Claude to do the repetitive work.
 
 </div>
